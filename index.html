@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كتاب سر النجاح في تيك توك - الجزء الأول</title>
+    <style>
+        /* تصميم عام للصفحة */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* تصميم الهيدر */
+        header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #0056b3;
+        }
+        
+        .logo span {
+            color: #28a745;
+        }
+        
+        /* تصميم محتوى الصفحة الرئيسي */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .product-image-section {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .product-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .product-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .image-gallery {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .thumb {
+            width: 60px;
+            height: 60px;
+            border-radius: 5px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            object-fit: cover;
+        }
+        
+        .thumb.active {
+            border-color: #0056b3;
+        }
+        
+        .product-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        /* تصميم العنوان والوصف */
+        h1 {
+            color: #0056b3;
+            margin-bottom: 15px;
+            font-size: 32px;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        
+        .description {
+            background-color: #f1f8ff;
+            padding: 20px;
+            border-radius: 8px;
+            border-right: 5px solid #0056b3;
+            margin-bottom: 25px;
+        }
+        
+        /* تصميم السعر والعرض */
+        .pricing {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+            border: 1px solid #eaeaea;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 20px;
+            margin-left: 10px;
+        }
+        
+        .discount-badge {
+            background-color: #dc3545;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            display: inline-block;
+            margin-right: 10px;
+        }
+        
+        .new-price {
+            color: #28a745;
+            font-size: 36px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .savings {
+            color: #dc3545;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        /* تصميم المؤقت */
+        .timer {
+            background-color: #fff8e1;
+            border: 2px dashed #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .timer-title {
+            color: #d39e00;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        #countdown {
+            font-size: 28px;
+            font-weight: bold;
+            color: #dc3545;
+            direction: ltr;
+        }
+        
+        /* تصميم زر الشراء */
+        .buy-button {
+            display: block;
+            width: 100%;
+            background: linear-gradient(to right, #28a745, #20c997);
+            color: white;
+            text-align: center;
+            padding: 18px;
+            font-size: 22px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(40, 167, 69, 0.3);
+        }
+        
+        .buy-button:hover {
+            background: linear-gradient(to right, #218838, #1ca87e);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 8px rgba(40, 167, 69, 0.4);
+        }
+        
+        /* تصميم قسم المراجعات */
+        .reviews {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            margin-top: 30px;
+        }
+        
+        .reviews h2 {
+            color: #0056b3;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 26px;
+        }
+        
+        .review {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .review:last-child {
+            border-bottom: none;
+        }
+        
+        .reviewer-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            font-size: 24px;
+            color: #6c757d;
+        }
+        
+        .review-content h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .stars {
+            color: #ffc107;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+        
+        /* تصميم قسم الأسئلة الشائعة */
+        .faq {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            margin-top: 30px;
+        }
+        
+        .faq h2 {
+            color: #0056b3;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 26px;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        
+        .faq-question {
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            color: #666;
+            padding-top: 10px;
+            display: none;
+        }
+        
+        .faq-answer.show {
+            display: block;
+        }
+        
+        /* تصميم قسم الضمان */
+        .guarantee {
+            background-color: #e7f5ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            border-right: 5px solid #0056b3;
+            text-align: center;
+        }
+        
+        .guarantee h3 {
+            color: #0056b3;
+            margin-bottom: 10px;
+        }
+        
+        /* تصميم الفوتر */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* تصميم متجاوب للهواتف */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 26px;
+            }
+            
+            .new-price {
+                font-size: 30px;
+            }
+            
+            .buy-button {
+                font-size: 20px;
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- رأس الصفحة -->
+    <header>
+        <div class="logo">متجر <span>المعرفة</span></div>
+        <p>أفضل الكتب الرقمية لنجاحك على منصات التواصل</p>
+    </header>
+    
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <!-- قسم الصور مع المعرض -->
+        <div class="product-image-section">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiqz1O6QvISNTV_IdwdFVbK92qAjwRDLVvjp0Q5q8_5EmLZkW1Gn0QRG1RUvuDqR7D7xjWPVSuIp7JDmFr0TMJ8WemLzytGOlJo0vlvYfy2kJhFWbWdU2sniGfb_o44czu1fYuBi2tuhQ023-FDubP40Ghblyctn71zLIXbxAC9rIDKZPCpIlACcAy0Q5M/s684/Screenshot_%D9%A2%D9%A0%D9%A2%D9%A5%D9%A1%D9%A2%D9%A1%D9%A1-%D9%A1%D9%A9%D9%A4%D9%A1%D9%A3%D9%A0.png" 
+                 alt="غلاف كتاب سر النجاح في تيك توك الجزء الأول" 
+                 class="product-image" 
+                 id="mainImage">
+            <p style="margin-top: 15px; color: #666; font-style: italic;">انقر على الصورة لتكبيرها</p>
+            
+            <!-- معرض الصور المصغرة -->
+            <div class="image-gallery">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiqz1O6QvISNTV_IdwdFVbK92qAjwRDLVvjp0Q5q8_5EmLZkW1Gn0QRG1RUvuDqR7D7xjWPVSuIp7JDmFr0TMJ8WemLzytGOlJo0vlvYfy2kJhFWbWdU2sniGfb_o44czu1fYuBi2tuhQ023-FDubP40Ghblyctn71zLIXbxAC9rIDKZPCpIlACcAy0Q5M/s684/Screenshot_%D9%A2%D9%A0%D9%A2%D9%A5%D9%A1%D9%A2%D9%A1%D9%A1-%D9%A1%D9%A9%D9%A4%D9%A1%D9%A3%D9%A0.png" 
+                     alt="الغلاف الأمامي" 
+                     class="thumb active" 
+                     data-image="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiqz1O6QvISNTV_IdwdFVbK92qAjwRDLVvjp0Q5q8_5EmLZkW1Gn0QRG1RUvuDqR7D7xjWPVSuIp7JDmFr0TMJ8WemLzytGOlJo0vlvYfy2kJhFWbWdU2sniGfb_o44czu1fYuBi2tuhQ023-FDubP40Ghblyctn71zLIXbxAC9rIDKZPCpIlACcAy0Q5M/s684/Screenshot_%D9%A2%D9%A0%D9%A2%D9%A5%D9%A1%D9%A2%D9%A1%D9%A1-%D9%A1%D9%A9%D9%A4%D9%A1%D9%A3%D9%A0.png">
+                <img src="https://via.placeholder.com/150x200/0056b3/ffffff?text=نظرة+داخل+الكتاب" 
+                     alt="نظرة داخل الكتاب" 
+                     class="thumb" 
+                     data-image="https://via.placeholder.com/400x550/0056b3/ffffff?text=نظرة+داخل+الكتاب">
+                <img src="https://via.placeholder.com/150x200/28a745/ffffff?text=فهرس+المحتوى" 
+                     alt="فهرس المحتوى" 
+                     class="thumb" 
+                     data-image="https://via.placeholder.com/400x550/28a745/ffffff?text=فهرس+المحتوى">
+            </div>
+        </div>
+        
+        <!-- معلومات المنتج -->
+        <div class="product-info">
+            <h1>كتاب سر النجاح في تيك توك - الجزء الأول</h1>
+            <p class="subtitle">اكتشف الأسرار التي لا يخبرك بها كبار منشئي المحتوى. دليلك العملي للانطلاق من الصفر إلى أول 10,000 متابع</p>
+            
+            <!-- وصف الكتاب -->
+            <div class="description">
+                <p><strong>ما الذي ستتعلمه في هذا الكتاب؟</strong></p>
+                <ul style="padding-right: 20px; margin-top: 10px;">
+                    <li>كيفية اختيار <strong>المحتوى الأكثر تفاعلاً</strong> في مجالك</li>
+                    <li>أسرار <strong>الخوارزميات</strong> وكيفية استغلالها لصالحك</li>
+                    <li>طريقة إنشاء <strong>هوية مميزة</strong> تجذب الآلاف</li>
+                    <li>أفضل أوقات النشر لضمان <strong>أقصى وصول</strong></li>
+                    <li>استراتيجيات <strong>تحويل المتابعين إلى عملاء</strong></li>
+                    <li>أخطاء شائعة يقع فيها المبتدئون وكيف <strong>تتجنبها</strong></li>
+                </ul>
+            </div>
+            
+            <!-- السعر والعرض -->
+            <div class="pricing">
+                <div>
+                    <span class="discount-badge">خصم 50%</span>
+                    <span class="original-price">6.00$</span>
+                </div>
+                <div class="new-price">3.00$ فقط</div>
+                <div class="savings">وفرت 3.00$</div>
+                <p style="color: #666; margin-top: 10px;">احصل على استراتيجيات النجاح بأقل من سعر فنجان قهوة!</p>
+            </div>
+            
+            <!-- المؤقت التنازلي -->
+            <div class="timer">
+                <div class="timer-title">⏳ عرض اليوم ينتهي خلال:</div>
+                <div id="countdown">02:15:33</div>
+                <p style="margin-top: 10px; font-size: 14px; color: #666;">هذا السعر الخاص متاح لفترة محدودة فقط</p>
+            </div>
+            
+            <!-- زر الشراء -->
+            <a href="https://mega4upload.net/xyqc4qvlo5ik" class="buy-button" id="buyButton">
+                🎯 اشترِ الآن ووفر 3$ - تحميل فوري
+            </a>
+            
+            <!-- الضمانات -->
+            <div style="text-align: center; margin-top: 15px;">
+                <p>🔒 <strong>دفع آمن</strong> | ⚡ <strong>تحميل فوري</strong> | 📞 <strong>دعم مباشر</strong> | 📚 <strong>كتاب إلكتروني</strong></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- قسم المراجعات -->
+    <div class="reviews">
+        <h2>📝 آراء المشترين</h2>
+        
+        <!-- المراجعة الأولى -->
+        <div class="review">
+            <div class="reviewer-img">👤</div>
+            <div class="review-content">
+                <h4>أحمد السيد</h4>
+                <div class="stars">★★★★★</div>
+                <p>"الكتاب غيّر طريقة تفكيري في تيك توك تماماً. استطعت زيادة متابعيني من 200 إلى 5000 في شهرين فقط باستخدام الاستراتيجيات البسيطة والم DIRECTرة التي ذكرها الكتاب. أنصح به بشدة لأي شخص يريد بداية قوية!"</p>
+                <p style="color: #666; font-size: 14px; margin-top: 5px;">منذ 3 أسابيع</p>
+            </div>
+        </div>
+        
+        <!-- المراجعة الثانية -->
+        <div class="review">
+            <div class="reviewer-img">👤</div>
+            <div class="review-content">
+                <h4>فاطمة محمد</h4>
+                <div class="stars">★★★★★</div>
+                <p>"كنت أحتار في نوع المحتوى الذي يجب أن أنشره، ولكن الفصل الثالث من الكتاب وضع لي خطة واضحة. الآن لدي توجه واضح وزاد تفاعل متابعيني بنسبة 300%. الكتاب يستحق كل قرش دفعته!"</p>
+                <p style="color: #666; font-size: 14px; margin-top: 5px;">منذ أسبوعين</p>
+            </div>
+        </div>
+        
+        <!-- المراجعة الثالثة -->
+        <div class="review">
+            <div class="reviewer-img">👤</div>
+            <div class="review-content">
+                <h4>خالد العلي</h4>
+                <div class="stars">★★★★☆</div>
+                <p>"معلومات قيمة جداً خاصة للمبتدئين. أتمنى فقط لو كان هناك أمثلة أكثر عن مجالات مختلفة غير تلك المذكورة. بشكل عام، الكتاب ممتاز وساعدني في فهم كيفية عمل الخوارزمية."</p>
+                <p style="color: #666; font-size: 14px; margin-top: 5px;">منذ 5 أيام</p>
+            </div>
+        </div>
+        
+        <!-- المراجعة الرابعة -->
+        <div class="review">
+            <div class="reviewer-img">👤</div>
+            <div class="review-content">
+                <h4>سارة النعيمي</h4>
+                <div class="stars">★★★★★</div>
+                <p>"اشتريت الكتاب أمس وحصلت على رابط التحميل مباشرة بعد الدفع. المحتوى منظم بطريقة رائعة وسهل المتابعة. خاصية الضمان لمدة 7 أيام جعلتني أشعر بالأمان عند الشراء."</p>
+                <p style="color: #666; font-size: 14px; margin-top: 5px;">منذ يومين</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- قسم الأسئلة الشائعة -->
+    <div class="faq">
+        <h2>❓ الأسئلة الشائعة</h2>
+        
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>هل الكتاب إلكتروني أم ورقي؟</span>
+                <span>+</span>
+            </div>
+            <div class="faq-answer">
+                <p>الكتاب إلكتروني بالكامل (PDF). ستتمكن من تحميله مباشرة بعد إتمام عملية الدفع بنجاح.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>كيف سيصلني الكتاب بعد الشراء؟</span>
+                <span>+</span>
+            </div>
+            <div class="faq-answer">
+                <p>بعد إتمام الدفع، ستنتقل تلقائيًا إلى صفحة التحميل حيث يمكنك تنزيل الكتاب مباشرة. كما سنرسل لك نسخة إلى بريدك الإلكتروني للتأكد من وصوله.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>ما هي سياسة الاسترجاع؟</span>
+                <span>+</span>
+            </div>
+            <div class="faq-answer">
+                <p>نحن نقدم ضمان استرداد الأموال لمدة 7 أيام بدون أي أسئلة. إذا لم تكن راضيًا عن الكتاب لأي سبب، يمكنك التواصل بنا وسنقوم برد المبلغ كاملاً.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>هل يمكنني استخدام الكتاب على أكثر من جهاز؟</span>
+                <span>+</span>
+            </div>
+            <div class="faq-answer">
+                <p>نعم، يمكنك تحميل الكتاب على جميع أجهزتك الشخصية (هاتف، كمبيوتر، تابلت) بدون أي قيود.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>متى سيصدر الجزء الثاني من الكتاب؟</span>
+                <span>+</span>
+            </div>
+            <div class="faq-answer">
+                <p>الجزء الثاني قيد الإعداد حالياً، ومتوقع إصداره خلال الأشهر القادمة. مشترو الجزء الأول سيتلقون خصماً خاصاً عند إصدار الجزء الثاني.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- قسم الضمان -->
+    <div class="guarantee">
+        <h3>✅ ضمان استرداد الأموال لمدة 7 أيام</h3>
+        <p>نحن واثقون من جودة كتابنا. إذا لم تكن راضياً عن المحتوى لأي سبب من الأسباب، يمكنك طلب استرداد كامل للمبلغ خلال 7 أيام من الشراء دون أي أسئلة.</p>
+    </div>
+    
+    <!-- تذييل الصفحة -->
+    <footer>
+        <p>© 2025 متجر المعرفة. جميع الحقوق محفوظة.</p>
+        <p style="margin-top: 5px;">هذا الموقع غير مرتبط بتطبيق تيك توك رسمياً.</p>
+        <p style="margin-top: 5px;">للتواصل: adammamod416@gamil.com</p>
+    </footer>
+
+    <!-- سكريبت المؤقت التنازلي -->
+    <script>
+        // دالة المؤقت التنازلي
+        function startCountdown() {
+            // تعيين وقت الانتهاء (ساعتين و 15 دقيقة و 33 ثانية من الآن)
+            let countDownDate = new Date().getTime() + (2 * 60 * 60 * 1000) + (15 * 60 * 1000) + (33 * 1000);
+            
+            // تحديث المؤقت كل ثانية
+            let countdownFunction = setInterval(function() {
+                let now = new Date().getTime();
+                let distance = countDownDate - now;
+                
+                let hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById("countdown").innerHTML = 
+                    (hours < 10 ? "0" : "") + hours + ":" + 
+                    (minutes < 10 ? "0" : "") + minutes + ":" + 
+                    (seconds < 10 ? "0" : "") + seconds;
+                
+                if (distance < 0) {
+                    clearInterval(countdownFunction);
+                    document.getElementById("countdown").innerHTML = "انتهى العرض";
+           
